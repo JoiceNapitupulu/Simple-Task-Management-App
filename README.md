@@ -31,7 +31,7 @@ Dibangun dengan fokus pada **kesederhanaan, struktur kode modular yang mudah dib
 | **Frontend** | Next.js 15 (App Router), JavaScript (`.jsx`), Tailwind CSS v4, Lucide Icons |
 | **Backend** | Python 3.10+, FastAPI, SQLAlchemy (sync), Pydantic v2, PyJWT, bcrypt |
 | **Database** | PostgreSQL |
-| **AI Chatbot** | Google Gemini API (`google-genai`, model `gemini-2.5-flash`) |
+| **AI Chatbot** | Google Gemini API (`google-genai`, model `gemini-3.5-flash-lite`) |
 
 ---
 
@@ -157,14 +157,14 @@ Frontend berjalan di `http://localhost:3000`.
 
 ### Library & Model yang Digunakan
 - **Library Python:** `google-genai`
-- **Model Default:** `gemini-2.5-flash` (dapat diubah lewat variabel `GEMINI_MODEL` di `backend/.env`)
+- **Model Default:** `gemini-3.5-flash-lite` (dapat diubah ke `gemini-flash-latest` atau model aktif lain dari Google AI Studio lewat variabel `GEMINI_MODEL` di `backend/.env`)
 
 ### Cara Menjalankan Fitur Chatbot
 1. Buka [Google AI Studio](https://aistudio.google.com/apikey) dan buat API Key gratis.
 2. Masukkan API Key ke file `backend/.env`:
    ```env
    GEMINI_API_KEY=your_actual_gemini_api_key
-   GEMINI_MODEL=gemini-2.5-flash
+   GEMINI_MODEL=gemini-3.5-flash-lite
    ```
 3. Restart server FastAPI (`uvicorn main:app --reload`).
 4. Klik tombol **AI Assistant** di pojok kanan bawah dashboard.
