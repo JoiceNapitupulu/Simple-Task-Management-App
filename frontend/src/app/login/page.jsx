@@ -66,10 +66,10 @@ export default function LoginPage() {
         </div>
 
         {/* Cute peeking mascots */}
-        <div className="-mb-3 flex items-end justify-center gap-3">
-          <TeamMascot index={0} size={56} />
-          <TeamMascot index={2} size={68} isSelected />
-          <TeamMascot index={3} size={56} />
+        <div className="-mb-4 flex items-end justify-center gap-2">
+          <TeamMascot index={0} size={80} />
+          <TeamMascot index={2} size={96} isSelected />
+          <TeamMascot index={3} size={80} />
         </div>
 
         <div className="glass-card rounded-3xl p-7 sm:p-8">

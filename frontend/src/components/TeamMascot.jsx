@@ -8,10 +8,10 @@ export const MASCOT_DOT_COLORS = [
 ];
 
 const MASCOT_IMAGES = [
-  "/mascots/jackfrost-0.png?v=2",
-  "/mascots/jackfrost-1.png?v=2",
-  "/mascots/jackfrost-2.png?v=2",
-  "/mascots/jackfrost-3.png?v=2",
+  "/mascots/jackfrost-0.png?v=3",
+  "/mascots/jackfrost-1.png?v=3",
+  "/mascots/jackfrost-2.png?v=3",
+  "/mascots/jackfrost-3.png?v=3",
 ];
 
 export default function TeamMascot({ index = 0, size = 104, isSelected = false }) {
@@ -21,8 +21,8 @@ export default function TeamMascot({ index = 0, size = 104, isSelected = false }
     <div
       className={`transition-all duration-300 ease-out ${
         isSelected
-          ? "scale-110 -translate-y-1.5"
-          : "group-hover:scale-105 group-hover:-translate-y-0.5"
+          ? "scale-110 -translate-y-2"
+          : "group-hover:scale-105 group-hover:-translate-y-1"
       }`}
       style={{ width: size, height: size }}
     >

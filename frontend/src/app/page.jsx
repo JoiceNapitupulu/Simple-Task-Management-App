@@ -263,8 +263,8 @@ export default function DashboardPage() {
 
         {/* Team Mascot Row */}
         {users.length > 0 && (
-          <section className="mt-8 overflow-x-auto pb-2">
-            <div className="flex min-w-max items-end justify-center gap-5 px-2 sm:gap-8">
+          <section className="mt-7 overflow-x-auto pb-1">
+            <div className="flex min-w-max items-end justify-center gap-6 px-2 sm:gap-10">
               {users.map((member, idx) => {
                 const isSelected = selectedAssigneeId === member.id;
                 const dotClass = MASCOT_DOT_COLORS[idx % MASCOT_DOT_COLORS.length];
@@ -280,7 +280,7 @@ export default function DashboardPage() {
                     className="group flex flex-col items-center focus:outline-none"
                   >
                     <div
-                      className={`mb-2 rounded-2xl border px-3.5 py-2 text-left transition-all ${
+                      className={`mb-1 rounded-2xl border px-3.5 py-2 text-left transition-all ${
                         isSelected
                           ? "border-zinc-900 bg-zinc-900 text-white shadow-lg"
                           : "border-white/90 bg-white/80 text-zinc-900 shadow-sm backdrop-blur-md group-hover:bg-white"
@@ -300,7 +300,7 @@ export default function DashboardPage() {
                         {memberTaskCount} task{memberTaskCount === 1 ? "" : "s"}
                       </p>
                     </div>
-                    <TeamMascot index={idx} size={102} isSelected={isSelected} />
+                    <TeamMascot index={idx} size={168} isSelected={isSelected} />
                   </button>
                 );
               })}
@@ -315,7 +315,7 @@ export default function DashboardPage() {
         )}
 
         {/* 3 Frosted Bento Cards */}
-        <section className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
+        <section className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {/* Card 1: Assignee / Team Focus */}
           <div className="glass-card flex flex-col justify-between rounded-3xl p-6">
             <div>
