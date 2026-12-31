@@ -1,6 +1,8 @@
 import json
 import os
 from datetime import date
+from pathlib import Path
+from dotenv import dotenv_values
 from fastapi import APIRouter, Depends, HTTPException, status
 from google import genai
 from sqlalchemy.orm import Session, joinedload
@@ -12,6 +14,23 @@ from schemas import ChatRequest, ChatResponse
 
 router = APIRouter(prefix="/api/chat", tags=["AI Chatbot"])
 
+ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
+PLACEHOLDER_KEY = "YOUR_GEMINI_API_KEY"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
+
+
+def _get_gemini_config() -> tuple[str, str]:
+    file_env = dotenv_values(ENV_FILE) if ENV_FILE.exists() else {}
+    file_key = (file_env.get("GEMINI_API_KEY") or "").strip()
+    if file_key and file_key != PLACEHOLDER_KEY:
+        api_key = file_key
+    else:
+        api_key = os.getenv("GEMINI_API_KEY", "").strip()
+
+    file_model = (file_env.get("GEMINI_MODEL") or "").strip()
+    model_name = file_model or os.getenv("GEMINI_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
+    return api_key, model_name
+
 
 @router.post("", response_model=ChatResponse)
 def chat_with_tasks(
@@ -19,10 +38,9 @@ def chat_with_tasks(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    model_name = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
+    api_key, model_name = _get_gemini_config()
 
-    if not api_key or api_key == "YOUR_GEMINI_API_KEY":
+    if not api_key or api_key == PLACEHOLDER_KEY:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail=(
@@ -62,7 +80,7 @@ Aturan penting:
 - "belum selesai" berarti task dengan status "Todo" atau "In Progress".
 - "sudah selesai" berarti task dengan status "Done".
 - Saat membandingkan deadline (misalnya "hari ini" atau "terlambat"), bandingkan dengan {today_str}.
-- Jika ada daftar task, format dengan poin-poin singkat agar mudah dibaca (sertakan judul, status, deadline, dan assignee).
+- Jika ada daftar task, format dengan poin-poin singkat memakai tanda `- ` agar mudah dibaca (sertakan judul, status, deadline, dan assignee). Hindari bintang bersarang yang berantakan.
 - Jika pertanyaan di luar data task atau data tidak ditemukan, sampaikan dengan sopan.
 
 Daftar User: {json.dumps(users_data, ensure_ascii=False)}
