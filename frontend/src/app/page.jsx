@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   BarChart2,
@@ -17,6 +17,7 @@ import Navbar from "@/components/Navbar";
 import TeamMascot, { MASCOT_DOT_COLORS } from "@/components/TeamMascot";
 import TaskTable from "@/components/TaskTable";
 import TaskModal from "@/components/TaskModal";
+import ConfirmModal from "@/components/ConfirmModal";
 import ChatWidget from "@/components/ChatWidget";
 import {
   clearAuth,
@@ -63,7 +64,23 @@ export default function DashboardPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
   const [defaultAssigneeId, setDefaultAssigneeId] = useState(null);
+  const [deletingTask, setDeletingTask] = useState(null);
+  const [deletingLoading, setDeletingLoading] = useState(false);
+  const [toast, setToast] = useState(null);
+  const toastTimerRef = useRef(null);
   const [todayLabel, setTodayLabel] = useState("");
+
+  function showToast(message) {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    setToast(message);
+    toastTimerRef.current = setTimeout(() => setToast(null), 2600);
+  }
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   const loadData = useCallback(async () => {
     setError("");
@@ -185,9 +202,11 @@ export default function DashboardPage() {
       setTasks((prev) =>
         prev.map((item) => (item.id === updated.id ? updated : item))
       );
+      showToast("Perubahan task disimpan");
     } else {
       const created = await createTask(payload);
       setTasks((prev) => [created, ...prev]);
+      showToast("Task baru ditambahkan");
     }
   }
 
@@ -199,6 +218,7 @@ export default function DashboardPage() {
       setTasks((prev) =>
         prev.map((item) => (item.id === updated.id ? updated : item))
       );
+      showToast(`Status diubah ke ${newStatus}`);
     } catch (err) {
       setError(err.message || "Gagal mengubah status task.");
     } finally {
@@ -206,18 +226,24 @@ export default function DashboardPage() {
     }
   }
 
-  async function handleDeleteTask(task) {
-    const confirmed = window.confirm(
-      `Yakin ingin menghapus task "${task.title}"?`
-    );
-    if (!confirmed) return;
+  function handleDeleteTask(task) {
+    setDeletingTask(task);
+  }
 
+  async function confirmDeleteTask() {
+    if (!deletingTask) return;
+    setDeletingLoading(true);
     setError("");
     try {
-      await deleteTask(task.id);
-      setTasks((prev) => prev.filter((item) => item.id !== task.id));
+      await deleteTask(deletingTask.id);
+      setTasks((prev) => prev.filter((item) => item.id !== deletingTask.id));
+      setDeletingTask(null);
+      showToast("Task berhasil dihapus");
     } catch (err) {
       setError(err.message || "Gagal menghapus task.");
+      setDeletingTask(null);
+    } finally {
+      setDeletingLoading(false);
     }
   }
 
@@ -565,6 +591,30 @@ export default function DashboardPage() {
         onClose={() => setIsModalOpen(false)}
         onSave={handleSaveTask}
       />
+
+      <ConfirmModal
+        isOpen={Boolean(deletingTask)}
+        title="Hapus task ini?"
+        description={
+          deletingTask
+            ? `Task "${deletingTask.title}" akan dihapus secara permanen.`
+            : ""
+        }
+        confirmLabel="Ya, Hapus"
+        loading={deletingLoading}
+        onCancel={() => setDeletingTask(null)}
+        onConfirm={confirmDeleteTask}
+      />
+
+      {toast && (
+        <div
+          role="status"
+          className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-zinc-900/95 px-4 py-2.5 text-xs font-semibold text-white shadow-xl backdrop-blur-md"
+        >
+          <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+          <span>{toast}</span>
+        </div>
+      )}
 
       <ChatWidget />
     </div>
