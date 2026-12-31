@@ -3,15 +3,15 @@
 export const MASCOT_DOT_COLORS = [
   "bg-sky-400",
   "bg-amber-400",
-  "bg-violet-400",
-  "bg-rose-400",
+  "bg-blue-500",
+  "bg-indigo-800",
 ];
 
 const MASCOT_IMAGES = [
-  "/mascots/jackfrost-0.png",
-  "/mascots/jackfrost-1.png",
-  "/mascots/jackfrost-2.png",
-  "/mascots/jackfrost-3.png",
+  "/mascots/jackfrost-0.png?v=2",
+  "/mascots/jackfrost-1.png?v=2",
+  "/mascots/jackfrost-2.png?v=2",
+  "/mascots/jackfrost-3.png?v=2",
 ];
 
 export default function TeamMascot({ index = 0, size = 104, isSelected = false }) {
