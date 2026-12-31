@@ -2,6 +2,20 @@
 
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
+import CustomSelect from "@/components/CustomSelect";
+
+const STATUS_OPTIONS = [
+  { value: "Todo", label: "Todo", dotClass: "bg-zinc-400" },
+  { value: "In Progress", label: "In Progress", dotClass: "bg-amber-400" },
+  { value: "Done", label: "Done", dotClass: "bg-emerald-500" },
+];
+
+const ASSIGNEE_DOTS = [
+  "bg-sky-400",
+  "bg-amber-400",
+  "bg-blue-500",
+  "bg-indigo-800",
+];
 
 const INITIAL_FORM = {
   title: "",
@@ -164,17 +178,15 @@ export default function TaskModal({
               >
                 Status
               </label>
-              <select
+              <CustomSelect
                 id="status"
-                name="status"
                 value={formData.status}
-                onChange={handleChange}
-                className="w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10"
-              >
-                <option value="Todo">Todo</option>
-                <option value="In Progress">In Progress</option>
-                <option value="Done">Done</option>
-              </select>
+                options={STATUS_OPTIONS}
+                onChange={(val) =>
+                  setFormData((prev) => ({ ...prev, status: val }))
+                }
+                buttonClassName="w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm font-medium text-zinc-900 hover:border-zinc-300"
+              />
             </div>
 
             <div>
@@ -203,23 +215,20 @@ export default function TaskModal({
             >
               Assignee <span className="text-rose-500">*</span>
             </label>
-            <select
+            <CustomSelect
               id="assignee_id"
-              name="assignee_id"
-              required
               value={formData.assignee_id}
-              onChange={handleChange}
-              className="w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10"
-            >
-              <option value="" disabled>
-                Pilih penanggung jawab
-              </option>
-              {users.map((user) => (
-                <option key={user.id} value={user.id}>
-                  {user.name}
-                </option>
-              ))}
-            </select>
+              placeholder="Pilih penanggung jawab"
+              options={users.map((user, idx) => ({
+                value: String(user.id),
+                label: user.name,
+                dotClass: ASSIGNEE_DOTS[idx % ASSIGNEE_DOTS.length],
+              }))}
+              onChange={(val) =>
+                setFormData((prev) => ({ ...prev, assignee_id: val }))
+              }
+              buttonClassName="w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm font-medium text-zinc-900 hover:border-zinc-300"
+            />
           </div>
 
           <div className="flex items-center justify-end gap-2.5 border-t border-zinc-100 pt-4">

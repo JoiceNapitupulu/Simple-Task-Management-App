@@ -1,8 +1,13 @@
 "use client";
 
 import { Calendar, ClipboardList, Pencil, Plus, Search, Trash2, X } from "lucide-react";
+import CustomSelect from "@/components/CustomSelect";
 
-const STATUS_OPTIONS = ["Todo", "In Progress", "Done"];
+const STATUS_OPTIONS = [
+  { value: "Todo", label: "Todo", dotClass: "bg-zinc-400" },
+  { value: "In Progress", label: "In Progress", dotClass: "bg-amber-400" },
+  { value: "Done", label: "Done", dotClass: "bg-emerald-500" },
+];
 
 const STATUS_STYLES = {
   Todo: "bg-zinc-100 text-zinc-700 border-zinc-200",
@@ -202,23 +207,14 @@ export default function TaskTable({
                     </td>
 
                     <td className="px-4 py-4 align-middle">
-                      <select
-                        aria-label={`Ubah status ${task.title}`}
+                      <CustomSelect
                         value={task.status}
+                        options={STATUS_OPTIONS}
                         disabled={updatingId === task.id}
-                        onChange={(e) => onStatusChange(task.id, e.target.value)}
-                        className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-zinc-900/15 disabled:cursor-wait disabled:opacity-60 ${badgeClass}`}
-                      >
-                        {STATUS_OPTIONS.map((status) => (
-                          <option
-                            key={status}
-                            value={status}
-                            className="bg-white text-zinc-900"
-                          >
-                            {status}
-                          </option>
-                        ))}
-                      </select>
+                        onChange={(nextStatus) => onStatusChange(task.id, nextStatus)}
+                        minMenuWidth={168}
+                        buttonClassName={`rounded-full border px-3 py-1 text-xs font-semibold ${badgeClass}`}
+                      />
                     </td>
 
                     <td className="px-6 py-4 text-right align-middle whitespace-nowrap">
