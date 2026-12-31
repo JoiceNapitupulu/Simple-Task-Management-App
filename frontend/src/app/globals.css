@@ -2,6 +2,24 @@
 
 @layer base {
   body {
-    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   }
+}
+
+.aura-bg {
+  background-color: #f7f8fc;
+  background-image:
+    radial-gradient(ellipse 55% 45% at 8% 36%, rgba(165, 212, 255, 0.75) 0%, transparent 72%),
+    radial-gradient(ellipse 50% 45% at 92% 30%, rgba(254, 216, 165, 0.78) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 50% at 58% 68%, rgba(220, 210, 255, 0.55) 0%, transparent 72%),
+    radial-gradient(ellipse 65% 40% at 50% 0%, #faf9f6 0%, transparent 75%);
+  background-attachment: fixed;
+}
+
+.glass-card {
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 35px rgba(15, 23, 42, 0.05);
 }
