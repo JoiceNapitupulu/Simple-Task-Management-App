@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import CustomSelect from "@/components/CustomSelect";
+import CustomDatePicker from "@/components/CustomDatePicker";
 
 const STATUS_OPTIONS = [
   { value: "Todo", label: "Todo", dotClass: "bg-zinc-400" },
@@ -196,14 +197,12 @@ export default function TaskModal({
               >
                 Deadline <span className="text-rose-500">*</span>
               </label>
-              <input
+              <CustomDatePicker
                 id="deadline"
-                name="deadline"
-                type="date"
-                required
                 value={formData.deadline}
-                onChange={handleChange}
-                className="w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10"
+                onChange={(val) =>
+                  setFormData((prev) => ({ ...prev, deadline: val }))
+                }
               />
             </div>
           </div>
