@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Check, ChevronDown } from "lucide-react";
 
 export default function CustomSelect({
@@ -38,9 +39,9 @@ export default function CustomSelect({
     };
 
     if (openUp) {
-      style.bottom = window.innerHeight - rect.top + 8;
+      style.bottom = window.innerHeight - rect.top + 6;
     } else {
-      style.top = rect.bottom + 8;
+      style.top = rect.bottom + 6;
     }
     setMenuStyle(style);
   }
@@ -111,47 +112,50 @@ export default function CustomSelect({
         />
       </button>
 
-      {isOpen && (
-        <div
-          ref={menuRef}
-          role="listbox"
-          style={menuStyle}
-          className="fixed z-[60] max-h-64 overflow-y-auto rounded-2xl border border-zinc-100 bg-white/95 p-1.5 shadow-[0_14px_38px_rgba(99,102,241,0.16)] backdrop-blur-xl"
-        >
-          {options.map((opt) => {
-            const isSelected = String(opt.value) === String(value);
-            return (
-              <button
-                key={String(opt.value)}
-                type="button"
-                role="option"
-                aria-selected={isSelected}
-                onClick={() => {
-                  onChange(opt.value);
-                  setIsOpen(false);
-                }}
-                className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-sm transition ${
-                  isSelected
-                    ? "bg-violet-50/90 font-semibold text-violet-950"
-                    : "font-medium text-zinc-700 hover:bg-violet-50/55 hover:text-zinc-900"
-                }`}
-              >
-                <span className="flex min-w-0 items-center gap-2.5">
-                  {opt.dotClass && (
-                    <span
-                      className={`h-2 w-2 shrink-0 rounded-full ${opt.dotClass}`}
-                    />
+      {isOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            ref={menuRef}
+            role="listbox"
+            style={menuStyle}
+            className="fixed z-[60] max-h-64 overflow-y-auto rounded-2xl border border-zinc-200/80 bg-white/95 p-1.5 shadow-[0_14px_38px_rgba(99,102,241,0.18)] backdrop-blur-xl"
+          >
+            {options.map((opt) => {
+              const isSelected = String(opt.value) === String(value);
+              return (
+                <button
+                  key={String(opt.value)}
+                  type="button"
+                  role="option"
+                  aria-selected={isSelected}
+                  onClick={() => {
+                    onChange(opt.value);
+                    setIsOpen(false);
+                  }}
+                  className={`flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-sm transition ${
+                    isSelected
+                      ? "bg-violet-100/90 font-semibold text-violet-950"
+                      : "font-medium text-zinc-700 hover:bg-violet-100/80 hover:text-violet-950"
+                  }`}
+                >
+                  <span className="flex min-w-0 items-center gap-2.5">
+                    {opt.dotClass && (
+                      <span
+                        className={`h-2 w-2 shrink-0 rounded-full ${opt.dotClass}`}
+                      />
+                    )}
+                    <span className="truncate">{opt.label}</span>
+                  </span>
+                  {isSelected && (
+                    <Check className="h-3.5 w-3.5 shrink-0 text-violet-600" />
                   )}
-                  <span className="truncate">{opt.label}</span>
-                </span>
-                {isSelected && (
-                  <Check className="h-3.5 w-3.5 shrink-0 text-violet-500" />
-                )}
-              </button>
-            );
-          })}
-        </div>
-      )}
+                </button>
+              );
+            })}
+          </div>,
+          document.body
+        )}
     </>
   );
 }
