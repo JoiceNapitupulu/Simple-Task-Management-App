@@ -11,6 +11,52 @@ const QUICK_PROMPTS = [
   "Siapa assignee dari task Integrasi AI Chatbot Gemini?",
 ];
 
+function renderInlineBold(text) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={i} className="font-semibold text-slate-900">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return part;
+  });
+}
+
+function renderMessageContent(text) {
+  const lines = String(text || "").split("\n");
+  return (
+    <div className="space-y-1">
+      {lines.map((line, idx) => {
+        if (!line.trim()) {
+          return <div key={idx} className="h-1.5" />;
+        }
+        const bulletMatch = line.match(/^(\s*)[-*]\s+(.*)$/);
+        if (bulletMatch) {
+          const indentSpaces = bulletMatch[1].length;
+          const isNested = indentSpaces >= 2;
+          return (
+            <div
+              key={idx}
+              className={`flex items-start gap-1.5 ${isNested ? "pl-4" : ""}`}
+            >
+              <span className="mt-0.5 shrink-0 text-slate-500">
+                {isNested ? "◦" : "•"}
+              </span>
+              <span className="min-w-0 flex-1">
+                {renderInlineBold(bulletMatch[2])}
+              </span>
+            </div>
+          );
+        }
+        return <div key={idx}>{renderInlineBold(line)}</div>;
+      })}
+    </div>
+  );
+}
+
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
@@ -94,15 +140,17 @@ export default function ChatWidget() {
                 }`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
+                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                     msg.role === "user"
-                      ? "bg-sky-600 text-white"
+                      ? "bg-sky-600 text-white whitespace-pre-wrap"
                       : msg.isError
-                      ? "border border-red-200 bg-red-50 text-red-700"
+                      ? "border border-red-200 bg-red-50 text-red-700 whitespace-pre-wrap"
                       : "bg-slate-100 text-slate-800"
                   }`}
                 >
-                  {msg.content}
+                  {msg.role === "assistant" && !msg.isError
+                    ? renderMessageContent(msg.content)
+                    : msg.content}
                 </div>
               </div>
             ))}
