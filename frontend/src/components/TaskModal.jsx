@@ -19,7 +19,14 @@ function getTodayString() {
   return `${y}-${m}-${d}`;
 }
 
-export default function TaskModal({ isOpen, task, users, onClose, onSave }) {
+export default function TaskModal({
+  isOpen,
+  task,
+  users,
+  defaultAssigneeId = null,
+  onClose,
+  onSave,
+}) {
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -38,13 +45,15 @@ export default function TaskModal({ isOpen, task, users, onClose, onSave }) {
         assignee_id: task.assignee_id ? String(task.assignee_id) : "",
       });
     } else {
+      const initialAssignee =
+        defaultAssigneeId || (users[0]?.id ? users[0].id : "");
       setFormData({
         ...INITIAL_FORM,
         deadline: getTodayString(),
-        assignee_id: users[0]?.id ? String(users[0].id) : "",
+        assignee_id: initialAssignee ? String(initialAssignee) : "",
       });
     }
-  }, [isOpen, task, users]);
+  }, [isOpen, task, users, defaultAssigneeId]);
 
   if (!isOpen) return null;
 
@@ -88,16 +97,16 @@ export default function TaskModal({ isOpen, task, users, onClose, onSave }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-[1px]">
-      <div className="w-full max-w-lg rounded-xl border border-slate-200 bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-          <h2 className="text-lg font-semibold text-slate-900">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-900/35 p-4 backdrop-blur-sm">
+      <div className="w-full max-w-lg rounded-3xl border border-white bg-white/95 shadow-2xl backdrop-blur-xl">
+        <div className="flex items-center justify-between border-b border-zinc-200/70 px-6 py-4">
+          <h2 className="text-lg font-bold tracking-tight text-zinc-900">
             {isEditMode ? "Edit Task" : "Tambah Task Baru"}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+            className="rounded-full p-1.5 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700"
           >
             <X className="h-5 w-5" />
           </button>
@@ -105,7 +114,7 @@ export default function TaskModal({ isOpen, task, users, onClose, onSave }) {
 
         <form onSubmit={handleSubmit} className="space-y-4 p-6">
           {error && (
-            <div className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
+            <div className="rounded-2xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
               {error}
             </div>
           )}
@@ -113,9 +122,9 @@ export default function TaskModal({ isOpen, task, users, onClose, onSave }) {
           <div>
             <label
               htmlFor="title"
-              className="mb-1.5 block text-sm font-medium text-slate-700"
+              className="mb-1.5 block text-sm font-semibold text-zinc-700"
             >
-              Judul <span className="text-red-500">*</span>
+              Judul <span className="text-rose-500">*</span>
             </label>
             <input
               id="title"
@@ -125,14 +134,14 @@ export default function TaskModal({ isOpen, task, users, onClose, onSave }) {
               value={formData.title}
               onChange={handleChange}
               placeholder="Contoh: Integrasi API Payment"
-              className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+              className="w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10"
             />
           </div>
 
           <div>
             <label
               htmlFor="description"
-              className="mb-1.5 block text-sm font-medium text-slate-700"
+              className="mb-1.5 block text-sm font-semibold text-zinc-700"
             >
               Deskripsi
             </label>
@@ -143,7 +152,7 @@ export default function TaskModal({ isOpen, task, users, onClose, onSave }) {
               value={formData.description}
               onChange={handleChange}
               placeholder="Detail singkat mengenai task ini..."
-              className="w-full resize-none rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+              className="w-full resize-none rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10"
             />
           </div>
 
@@ -151,7 +160,7 @@ export default function TaskModal({ isOpen, task, users, onClose, onSave }) {
             <div>
               <label
                 htmlFor="status"
-                className="mb-1.5 block text-sm font-medium text-slate-700"
+                className="mb-1.5 block text-sm font-semibold text-zinc-700"
               >
                 Status
               </label>
@@ -160,7 +169,7 @@ export default function TaskModal({ isOpen, task, users, onClose, onSave }) {
                 name="status"
                 value={formData.status}
                 onChange={handleChange}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                className="w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10"
               >
                 <option value="Todo">Todo</option>
                 <option value="In Progress">In Progress</option>
@@ -171,9 +180,9 @@ export default function TaskModal({ isOpen, task, users, onClose, onSave }) {
             <div>
               <label
                 htmlFor="deadline"
-                className="mb-1.5 block text-sm font-medium text-slate-700"
+                className="mb-1.5 block text-sm font-semibold text-zinc-700"
               >
-                Deadline <span className="text-red-500">*</span>
+                Deadline <span className="text-rose-500">*</span>
               </label>
               <input
                 id="deadline"
@@ -182,7 +191,7 @@ export default function TaskModal({ isOpen, task, users, onClose, onSave }) {
                 required
                 value={formData.deadline}
                 onChange={handleChange}
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                className="w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10"
               />
             </div>
           </div>
@@ -190,9 +199,9 @@ export default function TaskModal({ isOpen, task, users, onClose, onSave }) {
           <div>
             <label
               htmlFor="assignee_id"
-              className="mb-1.5 block text-sm font-medium text-slate-700"
+              className="mb-1.5 block text-sm font-semibold text-zinc-700"
             >
-              Assignee <span className="text-red-500">*</span>
+              Assignee <span className="text-rose-500">*</span>
             </label>
             <select
               id="assignee_id"
@@ -200,7 +209,7 @@ export default function TaskModal({ isOpen, task, users, onClose, onSave }) {
               required
               value={formData.assignee_id}
               onChange={handleChange}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+              className="w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10"
             >
               <option value="" disabled>
                 Pilih penanggung jawab
@@ -213,18 +222,18 @@ export default function TaskModal({ isOpen, task, users, onClose, onSave }) {
             </select>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+          <div className="flex items-center justify-end gap-2.5 border-t border-zinc-100 pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+              className="rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-full bg-zinc-900 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting
                 ? "Menyimpan..."

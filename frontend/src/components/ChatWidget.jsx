@@ -16,7 +16,7 @@ function renderInlineBold(text) {
   return parts.map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
-        <strong key={i} className="font-semibold text-slate-900">
+        <strong key={i} className="font-semibold text-zinc-900">
           {part.slice(2, -2)}
         </strong>
       );
@@ -42,7 +42,7 @@ function renderMessageContent(text) {
               key={idx}
               className={`flex items-start gap-1.5 ${isNested ? "pl-4" : ""}`}
             >
-              <span className="mt-0.5 shrink-0 text-slate-500">
+              <span className="mt-0.5 shrink-0 text-zinc-500">
                 {isNested ? "◦" : "•"}
               </span>
               <span className="min-w-0 flex-1">
@@ -111,21 +111,21 @@ export default function ChatWidget() {
   return (
     <div className="fixed bottom-5 right-5 z-40">
       {isOpen && (
-        <div className="mb-3 flex h-[480px] w-96 max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
-          <div className="flex items-center justify-between bg-sky-600 px-4 py-3 text-white">
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4" />
+        <div className="mb-3 flex h-[480px] w-96 max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-3xl border border-white/90 bg-white/95 shadow-2xl backdrop-blur-xl">
+          <div className="flex items-center justify-between bg-zinc-900 px-5 py-3.5 text-white">
+            <div className="flex items-center gap-2.5">
+              <Sparkles className="h-4 w-4 text-violet-300" />
               <div>
                 <h3 className="text-sm font-semibold leading-tight">
                   AI Task Assistant
                 </h3>
-                <p className="text-[11px] text-sky-100">Powered by Gemini</p>
+                <p className="text-[11px] text-zinc-400">Powered by Gemini</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="rounded-lg p-1 text-sky-100 transition hover:bg-sky-700 hover:text-white"
+              className="rounded-full p-1 text-zinc-400 transition hover:bg-zinc-800 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -142,10 +142,10 @@ export default function ChatWidget() {
                 <div
                   className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                     msg.role === "user"
-                      ? "bg-sky-600 text-white whitespace-pre-wrap"
+                      ? "bg-zinc-900 text-white whitespace-pre-wrap"
                       : msg.isError
-                      ? "border border-red-200 bg-red-50 text-red-700 whitespace-pre-wrap"
-                      : "bg-slate-100 text-slate-800"
+                      ? "border border-rose-200 bg-rose-50 text-rose-700 whitespace-pre-wrap"
+                      : "bg-zinc-100/90 text-zinc-800"
                   }`}
                 >
                   {msg.role === "assistant" && !msg.isError
@@ -157,7 +157,7 @@ export default function ChatWidget() {
 
             {loading && (
               <div className="flex justify-start">
-                <div className="rounded-2xl bg-slate-100 px-4 py-2.5 text-sm text-slate-500">
+                <div className="rounded-2xl bg-zinc-100 px-4 py-2.5 text-sm text-zinc-500">
                   Sedang membaca data task...
                 </div>
               </div>
@@ -167,8 +167,8 @@ export default function ChatWidget() {
           </div>
 
           {messages.length <= 2 && (
-            <div className="border-t border-slate-100 bg-slate-50 px-3 py-2">
-              <p className="mb-1.5 text-[11px] font-medium text-slate-500">
+            <div className="border-t border-zinc-100 bg-zinc-50/80 px-3 py-2.5">
+              <p className="mb-1.5 text-[11px] font-medium text-zinc-500">
                 Pertanyaan cepat:
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -178,7 +178,7 @@ export default function ChatWidget() {
                     type="button"
                     onClick={() => submitMessage(prompt)}
                     disabled={loading}
-                    className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-left text-[11px] text-slate-600 transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700"
+                    className="rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-left text-[11px] text-zinc-600 transition hover:border-zinc-900 hover:bg-zinc-900 hover:text-white"
                   >
                     {prompt}
                   </button>
@@ -189,7 +189,7 @@ export default function ChatWidget() {
 
           <form
             onSubmit={handleFormSubmit}
-            className="flex items-center gap-2 border-t border-slate-200 bg-white p-3"
+            className="flex items-center gap-2 border-t border-zinc-200/70 bg-white p-3"
           >
             <input
               type="text"
@@ -197,12 +197,12 @@ export default function ChatWidget() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Tanya tentang task..."
               disabled={loading}
-              className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+              className="flex-1 rounded-full border border-zinc-200 bg-zinc-50 px-4 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900/10"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-600 text-white transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Send className="h-4 w-4" />
             </button>
@@ -214,12 +214,12 @@ export default function ChatWidget() {
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          className="flex items-center gap-2 rounded-full bg-sky-600 px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-sky-700"
+          className="flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-3 text-sm font-semibold text-white shadow-xl transition hover:bg-zinc-800"
         >
           {isOpen ? (
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           ) : (
-            <MessageSquare className="h-5 w-5" />
+            <MessageSquare className="h-4 w-4 text-violet-300" />
           )}
           <span>{isOpen ? "Tutup Chat" : "AI Assistant"}</span>
         </button>

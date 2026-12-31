@@ -1,6 +1,8 @@
 "use client";
 
-import { CheckSquare, LogOut } from "lucide-react";
+import { LogOut, Plus } from "lucide-react";
+
+const TABS = ["All", "Todo", "In Progress", "Done"];
 
 function getInitials(name) {
   if (!name) return "U";
@@ -12,49 +14,123 @@ function getInitials(name) {
     .toUpperCase();
 }
 
-export default function Navbar({ user, onLogout }) {
+function BrandMark() {
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-600 text-white">
-            <CheckSquare className="h-5 w-5" />
-          </div>
-          <div>
-            <span className="text-base font-bold tracking-tight text-slate-900">
-              TaskFlow
-            </span>
-            <p className="hidden text-xs text-slate-500 sm:block">
-              Simple Task Management
-            </p>
-          </div>
+    <svg
+      viewBox="0 0 24 24"
+      className="h-5 w-5 text-zinc-900"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+    >
+      <line x1="12" y1="3" x2="12" y2="21" />
+      <line x1="4.2" y1="7.5" x2="19.8" y2="16.5" />
+      <line x1="19.8" y1="7.5" x2="4.2" y2="16.5" />
+    </svg>
+  );
+}
+
+export default function Navbar({
+  user,
+  activeFilter = "All",
+  onFilterChange,
+  onAddClick,
+  onLogout,
+}) {
+  return (
+    <header className="sticky top-0 z-30 pt-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        {/* Brand */}
+        <div className="flex items-center gap-2">
+          <BrandMark />
+          <span className="text-xl font-extrabold tracking-tight text-zinc-900">
+            taskflow
+          </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        {/* Center floating pill tabs */}
+        <nav
+          aria-label="Filter status task"
+          className="hidden items-center gap-1 rounded-full border border-white/90 bg-white/75 p-1 shadow-[0_6px_24px_rgba(15,23,42,0.05)] backdrop-blur-md md:flex"
+        >
+          {TABS.map((tab) => {
+            const active = activeFilter === tab;
+            return (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => onFilterChange && onFilterChange(tab)}
+                className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
+                  active
+                    ? "bg-zinc-900 text-white shadow-sm"
+                    : "text-zinc-600 hover:text-zinc-900"
+                }`}
+              >
+                {tab}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Right actions */}
+        <div className="flex items-center gap-2">
+          {onAddClick && (
+            <button
+              type="button"
+              onClick={onAddClick}
+              title="Tambah Task"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/90 bg-white/80 text-zinc-700 shadow-sm backdrop-blur-md transition hover:bg-zinc-900 hover:text-white"
+            >
+              <Plus className="h-4 w-4" />
+            </button>
+          )}
+
           {user && (
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-sky-100 text-xs font-semibold text-sky-700">
+            <div
+              title={`${user.name} (${user.email})`}
+              className="flex h-10 items-center gap-2 rounded-full border border-white/90 bg-white/80 py-1 pl-1 pr-3 shadow-sm backdrop-blur-md"
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-900 text-xs font-bold text-white">
                 {getInitials(user.name)}
-              </div>
-              <div className="hidden text-right sm:block">
-                <p className="text-sm font-medium leading-tight text-slate-900">
-                  {user.name}
-                </p>
-                <p className="text-xs leading-tight text-slate-500">
-                  {user.email}
-                </p>
-              </div>
+              </span>
+              <span className="hidden text-sm font-semibold text-zinc-800 sm:inline">
+                {user.name}
+              </span>
             </div>
           )}
 
           <button
             type="button"
             onClick={onLogout}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+            title="Logout"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/90 bg-white/80 text-zinc-600 shadow-sm backdrop-blur-md transition hover:bg-rose-50 hover:text-rose-600"
           >
             <LogOut className="h-4 w-4" />
-            <span className="hidden sm:inline">Logout</span>
           </button>
+        </div>
+      </div>
+
+      {/* Mobile pill tabs */}
+      <div className="mx-auto mt-3 flex max-w-6xl justify-center px-4 md:hidden">
+        <div className="flex items-center gap-1 overflow-x-auto rounded-full border border-white/90 bg-white/80 p-1 shadow-sm backdrop-blur-md">
+          {TABS.map((tab) => {
+            const active = activeFilter === tab;
+            return (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => onFilterChange && onFilterChange(tab)}
+                className={`whitespace-nowrap rounded-full px-3.5 py-1 text-xs font-medium transition ${
+                  active
+                    ? "bg-zinc-900 text-white"
+                    : "text-zinc-600 hover:text-zinc-900"
+                }`}
+              >
+                {tab}
+              </button>
+            );
+          })}
         </div>
       </div>
     </header>
