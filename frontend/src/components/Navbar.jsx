@@ -34,6 +34,7 @@ function BrandMark() {
 export default function Navbar({
   user,
   activeFilter = "All",
+  counts = null,
   onFilterChange,
   onAddClick,
   onLogout,
@@ -56,18 +57,30 @@ export default function Navbar({
         >
           {TABS.map((tab) => {
             const active = activeFilter === tab;
+            const count = counts ? counts[tab] : null;
             return (
               <button
                 key={tab}
                 type="button"
                 onClick={() => onFilterChange && onFilterChange(tab)}
-                className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition ${
                   active
                     ? "bg-zinc-900 text-white shadow-sm"
                     : "text-zinc-600 hover:text-zinc-900"
                 }`}
               >
-                {tab}
+                <span>{tab}</span>
+                {count !== null && count !== undefined && (
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[11px] font-semibold leading-none ${
+                      active
+                        ? "bg-white/20 text-white"
+                        : "bg-zinc-900/5 text-zinc-500"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -116,18 +129,30 @@ export default function Navbar({
         <div className="flex items-center gap-1 overflow-x-auto rounded-full border border-white/90 bg-white/80 p-1 shadow-sm backdrop-blur-md">
           {TABS.map((tab) => {
             const active = activeFilter === tab;
+            const count = counts ? counts[tab] : null;
             return (
               <button
                 key={tab}
                 type="button"
                 onClick={() => onFilterChange && onFilterChange(tab)}
-                className={`whitespace-nowrap rounded-full px-3.5 py-1 text-xs font-medium transition ${
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-1 text-xs font-medium transition ${
                   active
                     ? "bg-zinc-900 text-white"
                     : "text-zinc-600 hover:text-zinc-900"
                 }`}
               >
-                {tab}
+                <span>{tab}</span>
+                {count !== null && count !== undefined && (
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold leading-none ${
+                      active
+                        ? "bg-white/20 text-white"
+                        : "bg-zinc-900/5 text-zinc-500"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                )}
               </button>
             );
           })}

@@ -123,10 +123,14 @@ export default function DashboardPage() {
   }, [scopedTasks]);
 
   const upcomingTasks = useMemo(() => {
-    return [...scopedTasks]
+    const base =
+      statusFilter === "All"
+        ? scopedTasks
+        : scopedTasks.filter((t) => t.status === statusFilter);
+    return [...base]
       .sort((a, b) => (a.deadline || "").localeCompare(b.deadline || ""))
       .slice(0, 4);
-  }, [scopedTasks]);
+  }, [scopedTasks, statusFilter]);
 
   const remainingTasks = useMemo(() => {
     return scopedTasks.filter((t) => t.status !== "Done").slice(0, 3);
@@ -145,6 +149,14 @@ export default function DashboardPage() {
       return matchesStatus && matchesSearch;
     });
   }, [scopedTasks, statusFilter, search]);
+
+  function handleFilterChange(tab) {
+    setStatusFilter(tab);
+    const section = document.getElementById("tasks-overview");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
 
   function handleLogout() {
     clearAuth();
@@ -218,7 +230,13 @@ export default function DashboardPage() {
       <Navbar
         user={user}
         activeFilter={statusFilter}
-        onFilterChange={setStatusFilter}
+        counts={{
+          All: scopedStats.total,
+          Todo: scopedStats.todo,
+          "In Progress": scopedStats.inProgress,
+          Done: scopedStats.done,
+        }}
+        onFilterChange={handleFilterChange}
         onAddClick={() => openCreateModal()}
         onLogout={handleLogout}
       />
@@ -383,7 +401,9 @@ export default function DashboardPage() {
           <div className="glass-card rounded-3xl p-6">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-base font-bold tracking-tight text-zinc-900">
-                Upcoming deadlines
+                {statusFilter === "All"
+                  ? "Upcoming deadlines"
+                  : `${statusFilter} tasks`}
               </h2>
               <Calendar className="h-4 w-4 text-zinc-400" />
             </div>
@@ -510,6 +530,8 @@ export default function DashboardPage() {
             updatingId={updatingId}
             search={search}
             onSearchChange={setSearch}
+            statusFilter={statusFilter}
+            onClearStatus={() => setStatusFilter("All")}
             selectedAssignee={selectedUser}
             onClearAssignee={() => setSelectedAssigneeId(null)}
             onAddClick={() => openCreateModal()}

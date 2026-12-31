@@ -43,6 +43,8 @@ export default function TaskTable({
   updatingId,
   search = "",
   onSearchChange,
+  statusFilter = "All",
+  onClearStatus,
   selectedAssignee = null,
   onClearAssignee,
   onAddClick,
@@ -52,16 +54,32 @@ export default function TaskTable({
   onDelete,
 }) {
   return (
-    <section className="glass-card overflow-hidden rounded-3xl">
+    <section
+      id="tasks-overview"
+      className="glass-card scroll-mt-24 overflow-hidden rounded-3xl"
+    >
       {/* Overview header matching reference */}
       <div className="flex flex-col gap-3 border-b border-zinc-200/70 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <h2 className="text-lg font-bold tracking-tight text-zinc-900">
             Tasks overview
           </h2>
           <span className="rounded-full bg-zinc-900/5 px-2.5 py-0.5 text-xs font-semibold text-zinc-700">
+            {tasks.length} task{tasks.length === 1 ? "" : "s"}
+          </span>
+          <span className="rounded-full bg-zinc-900/5 px-2.5 py-0.5 text-xs font-semibold text-zinc-700">
             {progressPct}% complete
           </span>
+          {statusFilter && statusFilter !== "All" && (
+            <button
+              type="button"
+              onClick={onClearStatus}
+              className="inline-flex items-center gap-1 rounded-full bg-zinc-900 px-3 py-1 text-xs font-medium text-white transition hover:bg-zinc-700"
+            >
+              <span>Status: {statusFilter}</span>
+              <X className="h-3 w-3" />
+            </button>
+          )}
           {selectedAssignee && (
             <button
               type="button"
