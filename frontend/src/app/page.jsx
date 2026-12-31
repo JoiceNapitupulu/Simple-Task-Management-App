@@ -267,6 +267,7 @@ export default function DashboardPage() {
             <div className="flex min-w-max items-end justify-center gap-6 px-2 sm:gap-10">
               {users.map((member, idx) => {
                 const isSelected = selectedAssigneeId === member.id;
+                const isCurrentUser = user?.id === member.id;
                 const dotClass = MASCOT_DOT_COLORS[idx % MASCOT_DOT_COLORS.length];
                 const memberTaskCount = tasks.filter(
                   (t) => t.assignee_id === member.id
@@ -291,6 +292,17 @@ export default function DashboardPage() {
                         <span className="text-xs font-bold leading-tight">
                           {member.name}
                         </span>
+                        {isCurrentUser && (
+                          <span
+                            className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold leading-none ${
+                              isSelected
+                                ? "bg-white/20 text-white"
+                                : "bg-zinc-900/5 text-zinc-500"
+                            }`}
+                          >
+                            You
+                          </span>
+                        )}
                       </div>
                       <p
                         className={`mt-0.5 pl-3.5 text-[11px] leading-tight ${
@@ -326,7 +338,9 @@ export default function DashboardPage() {
                   </h2>
                   <p className="mt-0.5 text-sm text-zinc-500">
                     {selectedUser
-                      ? "Selected assignee"
+                      ? selectedUser.id === user?.id
+                        ? "You · Selected assignee"
+                        : "Selected assignee"
                       : `${users.length} active members`}
                   </p>
                   <div className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-700">
